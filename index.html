@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InsideBC — Discover British Columbia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --green:#1a4d3e; --green-mid:#2d6a5a; --green-light:#e8f0ee;
+    --cream:#f5f0e8; --gold:#c9a84c; --text:#2a2a2a; --muted:#6b7280;
+  }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Inter',sans-serif; color:var(--text); background:#faf9f6; overflow-x:hidden; }
+
+  /* NAV */
+  nav { position:fixed; top:0; left:0; right:0; z-index:1000; display:flex; align-items:center; justify-content:space-between; padding:1rem 3rem; background:rgba(245,240,232,0.88); backdrop-filter:blur(14px); border-bottom:1px solid rgba(26,77,62,0.1); transition:all 0.3s; }
+  nav.scrolled { padding:0.6rem 3rem; background:rgba(245,240,232,0.98); box-shadow:0 2px 20px rgba(0,0,0,0.08); }
+  .nav-logo img { height:44px; transition:height 0.3s; }
+  nav.scrolled .nav-logo img { height:36px; }
+  .nav-links { display:flex; gap:2.5rem; align-items:center; }
+  .nav-links a { text-decoration:none; color:var(--green); font-size:0.9rem; font-weight:500; letter-spacing:0.03em; position:relative; padding-bottom:2px; }
+  .nav-links a::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--gold); transition:width 0.3s; }
+  .nav-links a:hover::after { width:100%; }
+  .nav-links a.active::after { width:100%; }
+  .nav-ig { background:var(--green); color:white!important; padding:0.45rem 1.2rem; border-radius:4px; font-size:0.82rem!important; }
+  .nav-ig::after { display:none!important; }
+  .nav-ig:hover { background:var(--green-mid)!important; }
+
+  /* HERO */
+  .hero { min-height:100vh; background:var(--cream); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:8rem 2rem 5rem; position:relative; overflow:hidden; }
+  .hero-bg { position:absolute; inset:0; background-image:radial-gradient(circle at 20% 50%, rgba(26,77,62,0.06) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(201,168,76,0.07) 0%, transparent 40%); pointer-events:none; }
+  .hero-logo { width:180px; margin-bottom:2rem; animation:floatUp 0.9s ease both; filter:drop-shadow(0 8px 24px rgba(26,77,62,0.15)); }
+  .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(2.8rem,6vw,5rem); color:var(--green); line-height:1.1; margin-bottom:1.2rem; animation:floatUp 0.9s 0.15s ease both; }
+  .hero h1 span { color:var(--gold); }
+  .hero p { font-size:1.15rem; color:var(--muted); max-width:540px; line-height:1.8; margin-bottom:2.5rem; animation:floatUp 0.9s 0.3s ease both; }
+  .hero-cta { display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; animation:floatUp 0.9s 0.45s ease both; }
+  .scroll-hint { position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:0.4rem; color:var(--muted); font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; animation:bounce 2.2s infinite; }
+  .scroll-hint::after { content:''; width:1px; height:40px; background:linear-gradient(to bottom, var(--green), transparent); }
+
+  /* BUTTONS */
+  .btn-gold { display:inline-block; padding:0.85rem 2.2rem; background:var(--gold); color:white; text-decoration:none; font-weight:600; font-size:0.95rem; border-radius:4px; letter-spacing:0.04em; transition:all 0.3s; border:none; cursor:pointer; }
+  .btn-gold:hover { background:#b8952f; transform:translateY(-2px); box-shadow:0 8px 20px rgba(201,168,76,0.3); }
+  .btn-outline { display:inline-block; padding:0.85rem 2.2rem; border:2px solid var(--green); color:var(--green); text-decoration:none; font-weight:600; font-size:0.95rem; border-radius:4px; transition:all 0.3s; background:transparent; cursor:pointer; }
+  .btn-outline:hover { background:var(--green); color:white; transform:translateY(-2px); }
+
+  /* SECTION COMMONS */
+  section { padding:6rem 2rem; }
+  .inner { max-width:1100px; margin:0 auto; }
+  .lbl { font-size:0.75rem; font-weight:600; letter-spacing:0.15em; color:var(--gold); text-transform:uppercase; margin-bottom:0.8rem; }
+  .stitle { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,2.8rem); color:var(--green); margin-bottom:1.2rem; line-height:1.2; }
+  .ssub { color:var(--muted); font-size:1.05rem; line-height:1.8; max-width:600px; }
+  .accent { width:60px; height:3px; background:var(--gold); margin:1.5rem 0; }
+
+  /* PEEK SECTIONS on homepage */
+  .peek { background:white; }
+  .peek-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.5rem; margin-top:3rem; }
+  .peek-card { background:var(--cream); border-radius:12px; padding:2rem; text-align:center; transition:all 0.35s; border-bottom:3px solid transparent; }
+  .peek-card:hover { transform:translateY(-6px); border-bottom-color:var(--gold); box-shadow:0 16px 40px rgba(0,0,0,0.08); }
+  .peek-card .icon { font-size:2.2rem; margin-bottom:1rem; display:block; }
+  .peek-card h4 { color:var(--green); font-weight:600; margin-bottom:0.5rem; }
+  .peek-card p { color:var(--muted); font-size:0.9rem; line-height:1.6; margin-bottom:1.2rem; }
+  .peek-link { color:var(--gold); font-size:0.85rem; font-weight:600; text-decoration:none; letter-spacing:0.05em; }
+  .peek-link:hover { text-decoration:underline; }
+
+  /* IG STRIP */
+  .ig-strip { background:var(--green); padding:5rem 2rem; text-align:center; }
+  .ig-strip h2 { font-family:'Playfair Display',serif; font-size:2.5rem; color:white; margin-bottom:1rem; }
+  .ig-strip p { color:rgba(255,255,255,0.75); margin-bottom:2rem; font-size:1.05rem; }
+
+  /* FOOTER */
+  footer { background:var(--green); color:white; text-align:center; padding:3rem 2rem; border-top:1px solid rgba(255,255,255,0.1); }
+  footer img { height:48px; margin-bottom:1rem; opacity:0.9; }
+  .footer-links { display:flex; gap:2rem; justify-content:center; margin:1.2rem 0; flex-wrap:wrap; }
+  .footer-links a { color:rgba(255,255,255,0.7); text-decoration:none; font-size:0.85rem; transition:color 0.2s; }
+  .footer-links a:hover { color:var(--gold); }
+  footer p { font-size:0.82rem; opacity:0.5; }
+
+  /* ANIMATIONS */
+  @keyframes floatUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-8px)} }
+  .reveal { opacity:0; transform:translateY(40px); transition:opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  @media(max-width:900px) { nav{padding:1rem 1.5rem;} .nav-links{gap:1.2rem;} .peek-grid{grid-template-columns:1fr 1fr;} }
+  @media(max-width:600px) { .nav-links{gap:0.8rem;} .nav-links a{font-size:0.8rem;} .peek-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="https://insidebc.com/" class="nav-logo">
+    <img src="https://res.cloudinary.com/dy2cnzeox/image/upload/v1779663230/green_1_3x_lycagn.png" alt="InsideBC">
+  </a>
+  <div class="nav-links">
+    <a href="https://insidebc.com/about.html">About</a>
+    <a href="https://insidebc.com/#instagram">Instagram</a>
+    <a href="https://insidebc.com/coming-soon.html">What's Coming</a>
+    <a href="https://insidebc.com/contact.html">Contact</a>
+    <a href="https://www.instagram.com/insidebc_/" target="_blank" class="nav-ig">Follow Us</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <img src="https://res.cloudinary.com/dy2cnzeox/image/upload/v1779663230/green_1_3x_lycagn.png" alt="InsideBC" class="hero-logo">
+  <h1>Discover the Heart of<br><span>British Columbia</span></h1>
+  <p>Showcasing the breathtaking beauty, hidden gems, and vibrant communities of BC — one photo at a time.</p>
+  <div class="hero-cta">
+    <a href="https://www.instagram.com/insidebc_/" target="_blank" class="btn-gold">Follow on Instagram</a>
+    <a href="https://insidebc.com/about.html" class="btn-outline">Our Story</a>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- PEEK CARDS -->
+<section class="peek">
+  <div class="inner">
+    <div style="text-align:center">
+      <p class="lbl">Explore InsideBC</p>
+      <h2 class="stitle" style="margin:0 auto 0.5rem">Everything We're About</h2>
+    </div>
+    <div class="peek-grid">
+      <div class="peek-card reveal">
+        <span class="icon">🌿</span>
+        <h4>Our Story</h4>
+        <p>A community built on a love for BC — who we are, what drives us, and why we do this.</p>
+        <a href="https://insidebc.com/about.html" class="peek-link">Read About Us →</a>
+      </div>
+      <div class="peek-card reveal">
+        <span class="icon">🚀</span>
+        <h4>What's Coming</h4>
+        <p>We're building something exciting beyond Instagram. Be the first to know.</p>
+        <a href="https://insidebc.com/coming-soon.html" class="peek-link">See What's Ahead →</a>
+      </div>
+      <div class="peek-card reveal">
+        <span class="icon">✉️</span>
+        <h4>Get In Touch</h4>
+        <p>Collabs, questions, or just want to say hi? We'd love to hear from you.</p>
+        <a href="https://insidebc.com/contact.html" class="peek-link">Contact Us →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IG STRIP -->
+<div class="ig-strip" id="instagram">
+  <h2>📸 Follow @insidebc_</h2>
+  <p>Daily inspiration, travel tips, and the very best of British Columbia</p>
+  <a href="https://www.instagram.com/insidebc_/" target="_blank" class="btn-gold">Visit Our Instagram</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <img src="https://res.cloudinary.com/dy2cnzeox/image/upload/v1779663230/green_1_3x_lycagn.png" alt="InsideBC">
+  <div class="footer-links">
+    <a href="https://insidebc.com/about.html">About</a>
+    <a href="https://insidebc.com/coming-soon.html">What's Coming</a>
+    <a href="https://insidebc.com/contact.html">Contact</a>
+    <a href="https://www.instagram.com/insidebc_/" target="_blank">Instagram</a>
+    <a href="mailto:helloBC@InsideBC.com">helloBC@InsideBC.com</a>
+  </div>
+  <p>&copy; 2025 InsideBC · Showcasing the beauty of British Columbia</p>
+</footer>
+
+<script>
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60));
+  document.querySelectorAll('.reveal').forEach(el => {
+    new IntersectionObserver(([e], o) => { if(e.isIntersecting){el.classList.add('visible');o.unobserve(el);} }, {threshold:0.12}).observe(el);
+  });
+</script>
+</body>
+</html>

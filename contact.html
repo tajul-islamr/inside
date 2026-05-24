@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — InsideBC</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  :root { --green:#1a4d3e; --green-mid:#2d6a5a; --green-light:#e8f0ee; --cream:#f5f0e8; --gold:#c9a84c; --text:#2a2a2a; --muted:#6b7280; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Inter',sans-serif; color:var(--text); background:#faf9f6; overflow-x:hidden; }
+
+  nav { position:fixed; top:0; left:0; right:0; z-index:1000; display:flex; align-items:center; justify-content:space-between; padding:1rem 3rem; background:rgba(245,240,232,0.88); backdrop-filter:blur(14px); border-bottom:1px solid rgba(26,77,62,0.1); transition:all 0.3s; }
+  nav.scrolled { padding:0.6rem 3rem; box-shadow:0 2px 20px rgba(0,0,0,0.08); }
+  .nav-logo img { height:44px; transition:height 0.3s; }
+  nav.scrolled .nav-logo img { height:36px; }
+  .nav-links { display:flex; gap:2.5rem; align-items:center; }
+  .nav-links a { text-decoration:none; color:var(--green); font-size:0.9rem; font-weight:500; position:relative; padding-bottom:2px; }
+  .nav-links a::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--gold); transition:width 0.3s; }
+  .nav-links a:hover::after, .nav-links a.active::after { width:100%; }
+  .nav-ig { background:var(--green); color:white!important; padding:0.45rem 1.2rem; border-radius:4px; font-size:0.82rem!important; }
+  .nav-ig::after { display:none!important; }
+
+  .page-hero { background:var(--cream); padding:10rem 2rem 5rem; text-align:center; }
+  .page-hero .lbl { font-size:0.75rem; font-weight:600; letter-spacing:0.15em; color:var(--gold); text-transform:uppercase; margin-bottom:1rem; animation:floatUp 0.8s 0.1s ease both; }
+  .page-hero h1 { font-family:'Playfair Display',serif; font-size:clamp(2.5rem,5vw,4rem); color:var(--green); line-height:1.15; margin-bottom:1.2rem; animation:floatUp 0.8s 0.25s ease both; }
+  .page-hero p { color:var(--muted); font-size:1.1rem; max-width:520px; margin:0 auto; line-height:1.8; animation:floatUp 0.8s 0.4s ease both; }
+
+  section { padding:5rem 2rem; }
+  .inner { max-width:1100px; margin:0 auto; }
+  .accent { width:60px; height:3px; background:var(--gold); margin:1.5rem 0; }
+  .stitle { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3.5vw,2.5rem); color:var(--green); margin-bottom:1rem; }
+  .ssub { color:var(--muted); font-size:1.05rem; line-height:1.8; }
+  .lbl { font-size:0.75rem; font-weight:600; letter-spacing:0.15em; color:var(--gold); text-transform:uppercase; margin-bottom:0.8rem; }
+
+  /* MAIN CONTACT LAYOUT */
+  .contact-sec { background:white; }
+  .contact-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:5rem; align-items:start; }
+
+  /* LEFT SIDE */
+  .contact-info { }
+  .contact-item { display:flex; align-items:center; gap:1rem; padding:1.2rem 1.4rem; background:var(--cream); border-radius:10px; margin-bottom:1rem; text-decoration:none; color:var(--text); transition:all 0.3s; border:1px solid transparent; }
+  .contact-item:hover { border-color:var(--gold); transform:translateX(5px); box-shadow:0 4px 16px rgba(0,0,0,0.06); }
+  .ci-icon { width:46px; height:46px; background:var(--green); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+  .ci-text { }
+  .ci-text .ci-lbl { font-size:0.72rem; font-weight:600; letter-spacing:0.1em; color:var(--gold); text-transform:uppercase; margin-bottom:0.1rem; }
+  .ci-text .ci-val { font-weight:500; color:var(--green); font-size:0.95rem; }
+
+  /* FORM */
+  .contact-form { background:var(--cream); border-radius:16px; padding:2.5rem; }
+  .contact-form h3 { font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--green); margin-bottom:1.8rem; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .form-group { margin-bottom:1.2rem; }
+  .form-group label { display:block; font-size:0.82rem; font-weight:600; color:var(--green); letter-spacing:0.05em; margin-bottom:0.45rem; text-transform:uppercase; }
+  .form-group input, .form-group textarea, .form-group select {
+    width:100%; padding:0.85rem 1rem; border:1.5px solid rgba(26,77,62,0.15);
+    border-radius:6px; font-size:0.95rem; font-family:'Inter',sans-serif;
+    color:var(--text); background:white; outline:none; transition:border-color 0.3s;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,168,76,0.12); }
+  .form-group textarea { resize:vertical; min-height:130px; }
+  .btn-submit { width:100%; padding:1rem; background:var(--green); color:white; border:none; border-radius:6px; font-size:1rem; font-weight:600; font-family:'Inter',sans-serif; cursor:pointer; transition:all 0.3s; letter-spacing:0.04em; }
+  .btn-submit:hover { background:var(--green-mid); transform:translateY(-2px); box-shadow:0 8px 24px rgba(26,77,62,0.25); }
+  .form-success { display:none; background:var(--green-light); border:1.5px solid var(--green); border-radius:8px; padding:1.5rem; text-align:center; margin-top:1rem; }
+  .form-success h4 { color:var(--green); margin-bottom:0.4rem; }
+  .form-success p { color:var(--muted); font-size:0.9rem; }
+
+  /* COLLAB SECTION */
+  .collab-sec { background:var(--cream); }
+  .collab-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3rem; }
+  .collab-card { background:white; border-radius:12px; padding:2rem; text-align:center; transition:all 0.35s; border-bottom:3px solid transparent; }
+  .collab-card:hover { transform:translateY(-5px); border-bottom-color:var(--gold); box-shadow:0 14px 36px rgba(0,0,0,0.08); }
+  .collab-card .icon { font-size:2rem; margin-bottom:1rem; display:block; }
+  .collab-card h4 { color:var(--green); font-weight:600; margin-bottom:0.5rem; }
+  .collab-card p { color:var(--muted); font-size:0.88rem; line-height:1.65; }
+
+  footer { background:var(--green); color:white; text-align:center; padding:3rem 2rem; border-top:1px solid rgba(255,255,255,0.1); }
+  footer img { height:48px; margin-bottom:1rem; opacity:0.9; }
+  .footer-links { display:flex; gap:2rem; justify-content:center; margin:1.2rem 0; flex-wrap:wrap; }
+  .footer-links a { color:rgba(255,255,255,0.7); text-decoration:none; font-size:0.85rem; transition:color 0.2s; }
+  .footer-links a:hover { color:var(--gold); }
+  footer p { font-size:0.82rem; opacity:0.5; }
+
+  .reveal { opacity:0; transform:translateY(40px); transition:opacity 0.7s, transform 0.7s; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  @keyframes floatUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+  @media(max-width:900px) { nav{padding:1rem 1.5rem;} .nav-links{gap:1.2rem;} .contact-grid{grid-template-columns:1fr; gap:2.5rem;} .collab-grid{grid-template-columns:1fr 1fr;} .form-row{grid-template-columns:1fr;} }
+  @media(max-width:600px) { .collab-grid{grid-template-columns:1fr;} .nav-links a{font-size:0.8rem;} }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="https://insidebc.com/" class="nav-logo">
+    <img src="https://res.cloudinary.com/dy2cnzeox/image/upload/v1779663230/green_1_3x_lycagn.png" alt="InsideBC">
+  </a>
+  <div class="nav-links">
+    <a href="https://insidebc.com/about.html">About</a>
+    <a href="https://insidebc.com/#instagram">Instagram</a>
+    <a href="https://insidebc.com/coming-soon.html">What's Coming</a>
+    <a href="https://insidebc.com/contact.html" class="active">Contact</a>
+    <a href="https://www.instagram.com/insidebc_/" target="_blank" class="nav-ig">Follow Us</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <p class="lbl">Let's Talk</p>
+  <h1>Get In Touch<br>With InsideBC</h1>
+  <p>Whether it's a collaboration, a question, or just saying hi — we'd love to hear from you.</p>
+</div>
+
+<!-- MAIN CONTACT -->
+<section class="contact-sec">
+  <div class="inner">
+    <div class="contact-grid">
+
+      <!-- LEFT: Info -->
+      <div class="reveal">
+        <p class="lbl">Reach Us</p>
+        <h2 class="stitle">Say Hello</h2>
+        <div class="accent"></div>
+        <p class="ssub" style="margin-bottom:2rem">We read every message. Expect a reply within 1–2 business days.</p>
+
+        <a href="mailto:helloBC@InsideBC.com" class="contact-item">
+          <div class="ci-icon">✉️</div>
+          <div class="ci-text">
+            <div class="ci-lbl">Email</div>
+            <div class="ci-val">helloBC@InsideBC.com</div>
+          </div>
+        </a>
+
+        <a href="https://www.instagram.com/insidebc_/" target="_blank" class="contact-item">
+          <div class="ci-icon">📸</div>
+          <div class="ci-text">
+            <div class="ci-lbl">Instagram</div>
+            <div class="ci-val">@insidebc_</div>
+          </div>
+        </a>
+
+        <a href="https://insidebc.com/" class="contact-item">
+          <div class="ci-icon">🌐</div>
+          <div class="ci-text">
+            <div class="ci-lbl">Website</div>
+            <div class="ci-val">insidebc.com</div>
+          </div>
+        </a>
+
+        <a href="https://insidebc.com/coming-soon.html" class="contact-item">
+          <div class="ci-icon">🚀</div>
+          <div class="ci-text">
+            <div class="ci-lbl">New Platform</div>
+            <div class="ci-val">Coming Soon — see what's ahead</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- RIGHT: Form -->
+      <div class="reveal">
+        <div class="contact-form">
+          <h3>Send Us a Message</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" id="fname" placeholder="Jane">
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" id="lname" placeholder="Smith">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="femail" placeholder="jane@example.com">
+          </div>
+          <div class="form-group">
+            <label>Topic</label>
+            <select id="ftopic">
+              <option value="">Select a topic...</option>
+              <option>Collaboration / Partnership</option>
+              <option>Content Submission</option>
+              <option>Business Inquiry</option>
+              <option>General Question</option>
+              <option>Just Saying Hi</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="fmessage" placeholder="Tell us what's on your mind..."></textarea>
+          </div>
+          <button class="btn-submit" onclick="handleSubmit()">Send Message</button>
+          <div class="form-success" id="form-success">
+            <h4>Message Sent! 🎉</h4>
+            <p>Thanks for reaching out. We'll get back to you at your email address shortly.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COLLABS -->
+<section class="collab-sec">
+  <div class="inner">
+    <div style="text-align:center">
+      <p class="lbl">Work With Us</p>
+      <h2 class="stitle" style="margin:0 auto 0.5rem">How We Collaborate</h2>
+      <p class="ssub" style="text-align:center; margin:0 auto">We're open to partnerships that celebrate BC's beauty and community.</p>
+    </div>
+    <div class="collab-grid">
+      <div class="collab-card reveal">
+        <span class="icon">🏨</span>
+        <h4>Tourism & Hospitality</h4>
+        <p>Hotels, lodges, tour operators, and BC tourism boards looking to reach a passionate, engaged audience.</p>
+      </div>
+      <div class="collab-card reveal">
+        <span class="icon">🎒</span>
+        <h4>Outdoor Brands</h4>
+        <p>Gear companies, outdoor apparel, and adventure brands whose products are made for BC's landscapes.</p>
+      </div>
+      <div class="collab-card reveal">
+        <span class="icon">📸</span>
+        <h4>Photographers & Creators</h4>
+        <p>BC-based photographers and content creators who want to share their work with our growing community.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="https://res.cloudinary.com/dy2cnzeox/image/upload/v1779663230/green_1_3x_lycagn.png" alt="InsideBC">
+  <div class="footer-links">
+    <a href="https://insidebc.com/">Home</a>
+    <a href="https://insidebc.com/about.html">About</a>
+    <a href="https://insidebc.com/coming-soon.html">What's Coming</a>
+    <a href="https://insidebc.com/contact.html">Contact</a>
+    <a href="https://www.instagram.com/insidebc_/" target="_blank">Instagram</a>
+    <a href="mailto:helloBC@InsideBC.com">helloBC@InsideBC.com</a>
+  </div>
+  <p>&copy; 2025 InsideBC · Showcasing the beauty of British Columbia</p>
+</footer>
+
+<script>
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60));
+  document.querySelectorAll('.reveal').forEach(el => {
+    new IntersectionObserver(([e], o) => { if(e.isIntersecting){el.classList.add('visible');o.unobserve(el);} }, {threshold:0.12}).observe(el);
+  });
+  function handleSubmit() {
+    const email = document.getElementById('femail').value;
+    const name = document.getElementById('fname').value;
+    const msg = document.getElementById('fmessage').value;
+    if (!name || !email || !email.includes('@') || !msg) {
+      alert('Please fill in your name, email, and message.');
+      return;
+    }
+    document.getElementById('form-success').style.display = 'block';
+    document.getElementById('fname').value = '';
+    document.getElementById('lname').value = '';
+    document.getElementById('femail').value = '';
+    document.getElementById('ftopic').value = '';
+    document.getElementById('fmessage').value = '';
+    document.querySelector('.btn-submit').disabled = true;
+    document.querySelector('.btn-submit').textContent = 'Sent ✓';
+  }
+</script>
+</body>
+</html>
